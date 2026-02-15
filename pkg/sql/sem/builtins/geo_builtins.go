@@ -4272,6 +4272,24 @@ Note the geometry must be a LineString with M coordinates.`,
 			volatility.Immutable,
 		),
 	),
+	"st_boundingdiagonal": makeBuiltin(
+		defProps(),
+		geometryOverload1(
+			func(_ context.Context, _ *eval.Context, g *tree.DGeometry) (tree.Datum, error) {
+				ret, err := geomfn.BoundingDiagonal(g.Geometry)
+				if err != nil {
+					return nil, err
+				}
+				return tree.NewDGeometry(ret), err
+			},
+			types.Geometry,
+			infoBuilder{
+				info:         "Returns the diagonal of the supplied geometry's bounding box.",
+				libraryUsage: usesGEOS,
+			},
+			volatility.Immutable,
+		),
+	),
 	"st_centroid": makeBuiltin(
 		defProps(),
 		append(
@@ -7293,7 +7311,6 @@ Can be used to define the tile bounds required by ST_AsMVTGeom to convert geomet
 	"st_asgml":               makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48877}),
 	"st_aslatlontext":        makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48882}),
 	"st_assvg":               makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48883}),
-	"st_boundingdiagonal":    makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48889}),
 	"st_buildarea":           makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48892}),
 	"st_chaikinsmoothing":    makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48894}),
 	"st_cleangeometry":       makeBuiltin(tree.FunctionProperties{UnsupportedWithIssue: 48895}),
